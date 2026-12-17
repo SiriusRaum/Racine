@@ -1,168 +1,99 @@
-# 🌱 Racine
+# Racine 
 
-**Racine** est un projet de développement web ayant pour objectif de créer une plateforme dédiée à la cuisine végétale et au partage de recettes véganes.
+## Présentation
 
-Le site permettra aux utilisateurs de découvrir des recettes, de consulter leurs ingrédients et leurs étapes de préparation, ainsi que de partager leurs propres créations.
+Racine est un projet de site web autour de la cuisine végane. L'idée est de proposer un espace où l'on peut découvrir des recettes végétales, consulter leurs ingrédients et leurs étapes de préparation, mais aussi partager ses propres recettes.
 
-Ce projet est réalisé dans le cadre de ma formation **Développeur Web et Web Mobile (DWWM)**.
+Ce projet est réalisé dans le cadre de ma formation de **Développeur Web et Web Mobile à l'ADRAR**. Il me permet de mettre en pratique les différentes compétences acquises pendant la formation, notamment en développement front-end, back-end et en gestion de bases de données.
 
----
+## Technologies
 
-## 📋 Présentation du projet
+Pour développer Racine, j'utilise principalement :
 
-L'objectif de Racine est de proposer une plateforme simple, accessible et agréable à utiliser, mettant en valeur la cuisine végétale.
+- **HTML / CSS** pour la structure et le design des pages.
+- **JavaScript** pour les interactions.
+- **PHP** pour le fonctionnement côté serveur.
+- **MySQL** pour stocker les données.
+- **MySQL Workbench** pour gérer et organiser la base de données.
+- **Docker** pour mettre en place l'environnement de développement.
+- **Laragon** pour effectuer des tests en local.
+- **Bootstrap** pourra être utilisé pour certains éléments de l'interface.
 
-### Fonctionnalités prévues
+Le projet est développé en PHP natif, sans framework PHP. J'ai choisi d'organiser le code avec une architecture MVC afin de séparer les traitements, les données et l'affichage.
 
-- Consultation des recettes.
-- Affichage détaillé d'une recette.
-- Création d'un compte utilisateur.
-- Connexion et déconnexion.
-- Ajout et modification de recettes.
-- Gestion du profil utilisateur.
-- Ajout d'images aux recettes.
-- Interface responsive adaptée aux mobiles, tablettes et ordinateurs.
+## Organisation des fichiers
 
-*Les fonctionnalités seront développées progressivement.*
-
----
-
-## 🛠️ Technologies utilisées
-
-| Technologie | Utilisation |
-|---|---|
-| HTML5 | Structure des pages |
-| CSS3 | Mise en forme et responsive design |
-| JavaScript | Interactions côté client |
-| PHP 8 | Développement côté serveur |
-| MySQL | Gestion de la base de données |
-| MySQL Workbench | Modélisation et administration de la BDD |
-| Bootstrap (facultatif) | Composants et mise en page |
-| Docker | Environnement de développement |
-| Laragon | Tests en environnement local |
-| Git / GitHub | Gestion des versions |
-
-**Architecture :** MVC (Modèle - Vue - Contrôleur), développée en PHP natif, sans framework PHP.
-
----
-
-## 📁 Architecture du projet
+Le projet est organisé de la manière suivante :
 
 ```text
 Racine/
-│
 ├── app/
-│   ├── Controllers/   # Gestion des requêtes et actions
-│   ├── Models/        # Gestion des données et accès BDD
-│   ├── Views/         # Interfaces utilisateur
-│   └── Helpers/       # Fonctions réutilisables
+│   ├── Controllers/
+│   ├── Models/
+│   ├── Views/
+│   └── Helpers/
 │
-├── config/            # Configuration de l'application
-├── database/          # Scripts SQL
-├── public/            # Point d'entrée et ressources publiques
-│   ├── assets/        # CSS, JavaScript, images et polices
-│   └── uploads/       # Images envoyées par les utilisateurs
+├── config/
+├── database/
+├── public/
+│   ├── assets/
+│   └── uploads/
 │
-├── routes/            # Gestion des routes
-├── docker/            # Configuration Docker
+├── routes/
+├── docker/
 │
 ├── docker-compose.yml
 ├── .gitignore
 └── README.md
 ```
 
----
+Les contrôleurs gèrent les différentes actions du site, les modèles s'occupent des données et les vues correspondent aux pages affichées à l'utilisateur.
 
-## ⚙️ Installation et configuration
+## Fonctionnalités envisagées
 
-### Prérequis
+Le site doit notamment permettre de :
 
-- PHP 8 ou supérieur.
-- MySQL.
-- Laragon ou Docker.
-- MySQL Workbench (recommandé).
-- Git.
+- Parcourir les recettes disponibles.
+- Consulter une recette et ses informations.
+- Créer un compte et se connecter.
+- Ajouter de nouvelles recettes.
+- Modifier ses propres recettes.
+- Gérer son profil.
+- Ajouter des images aux recettes.
 
-### 1. Récupérer le projet
+Ces fonctionnalités seront mises en place au fur et à mesure de l'avancement du projet.
+
+## Installation
+
+Pour récupérer le projet :
 
 ```bash
 git clone URL_DU_DEPOT
 cd Racine
 ```
 
-### 2. Configurer la base de données
+Il faudra ensuite :
 
-1. Démarrer le serveur MySQL.
-2. Ouvrir MySQL Workbench.
-3. Créer une base de données nommée `racine`.
-4. Importer le fichier `database/racine.sql`.
+1. Installer et démarrer PHP et MySQL avec Laragon, ou configurer l'environnement avec Docker.
+2. Créer une base de données nommée `racine`.
+3. Importer le script SQL situé dans `database/racine.sql`.
+4. Configurer les accès à la base de données dans le fichier `.env`.
+5. Lancer le serveur web et accéder au projet depuis le navigateur.
 
-### 3. Configurer la connexion
+Les informations de connexion à la base de données ne sont pas incluses dans le dépôt.
 
-Créer un fichier `.env` à partir du modèle `.env.example`.
+## Sécurité
 
-Renseigner les informations de connexion à la base de données :
+Une attention particulière sera portée à la sécurité du site, notamment pour la gestion des comptes utilisateurs et des données envoyées par les formulaires.
 
-```env
-DB_HOST=localhost
-DB_NAME=racine
-DB_USER=root
-DB_PASSWORD=
-```
+Les principales mesures prévues sont l'utilisation de PDO et des requêtes préparées, le hachage des mots de passe, la validation des données et la sécurisation des fichiers envoyés.
 
-Adapter ces valeurs à votre environnement local.
+## Avancement
 
-### 4. Lancer le projet
+Le projet est actuellement en cours de développement. Cette page sera mise à jour au fur et à mesure de l'ajout des fonctionnalités et de l'évolution du site.
 
-Avec Laragon, placer le projet dans le répertoire `www`, démarrer Apache et MySQL, puis accéder au site depuis le navigateur.
+## Auteur
 
-Avec Docker, l'environnement sera lancé à partir du fichier `docker-compose.yml`, une fois sa configuration terminée.
+**Maxance Surbier**
 
----
-
-## 🔐 Sécurité
-
-La sécurité fait partie intégrante du développement de Racine.
-
-Les mesures prévues comprennent notamment :
-
-- Utilisation de PDO et de requêtes préparées.
-- Hachage des mots de passe avec `password_hash()`.
-- Vérification des mots de passe avec `password_verify()`.
-- Validation et sécurisation des données reçues.
-- Protection contre les injections SQL et les attaques XSS.
-- Protection des formulaires contre les attaques CSRF.
-- Vérification des fichiers envoyés par les utilisateurs.
-- Protection des informations sensibles dans le fichier `.env`.
-
----
-
-## 📱 Accessibilité et responsive design
-
-L'interface sera conçue pour être utilisable sur différents supports.
-
-Une attention particulière sera portée à :
-
-- La lisibilité des contenus.
-- La navigation au clavier.
-- Le contraste des couleurs.
-- La hiérarchie des informations.
-- L'adaptation aux différentes tailles d'écran.
-
----
-
-## 🚧 État du projet
-
-Le projet est actuellement en phase de développement.
-
-Les fonctionnalités et les éléments de l'architecture seront ajoutés progressivement.
-
----
-
-## 👨‍💻 Auteur
-
-Projet réalisé dans le cadre de la formation **Développeur Web et Web Mobile – ADRAR**.
-
-**Nom :** Maxance Surbier
-
----
+Projet réalisé dans le cadre de la formation Développeur Web et Web Mobile – ADRAR.
