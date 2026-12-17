@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dépendances
+/vendor/
+
+# Logs et fichiers système
+*.log
+Thumbs.db
+desktop.ini
+
+# Éditeur
+.vscode/
+
+# Docker (données des volumes)
+/docker/data/
+
+# Uploads : on garde le dossier, pas les fichiers
+/public/uploads/recipes/*
+!/public/uploads/recipes/.gitkeep
