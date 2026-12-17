@@ -1,7 +1,7 @@
 -- Base de données : Racine
 
-CREATE DATABASE Racine CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE recettes;
+CREATE DATABASE IF NOT EXISTS racine CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE racine;
 
 -- ---------------------------------------------------------
 -- Tables sans clé étrangère

@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require_once '../Controllers/AuthController.php';
+require_once __DIR__ . '/../app/Controllers/AuthController.php';
 
 $controller = new AuthController();
 $page = $_GET['page'] ?? 'home';
