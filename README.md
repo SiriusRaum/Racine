@@ -2,7 +2,7 @@
 
 ## Présentation
 
-Racine est un projet de site web autour de la cuisine végane. L'idée est de proposer un espace où l'on peut découvrir des recettes végétales, consulter leurs ingrédients et leurs étapes de préparation, mais aussi partager ses propres recettes.
+Racine est un projet de site web autour de la cuisine végane. L'idée est de proposer un espace où l'on peut découvrir des recettes végétales, consulter leurs ingrédients et leurs étapes de préparation, mais aussi partager son avis sur les recettes proposées
 
 Ce projet est réalisé dans le cadre de ma formation de **Développeur Web et Web Mobile à l'ADRAR**. Il me permet de mettre en pratique les différentes compétences acquises pendant la formation, notamment en développement front-end, back-end et en gestion de bases de données.
 
